@@ -7,9 +7,6 @@ Everything here is openly available and needs no subscription. The annotated cor
 deposited separately at IEEE DataPort under DOI
 [10.21227/gf1t-z647](https://doi.org/10.21227/gf1t-z647).
 
-**No Bodo text is released in this repository.** The prediction files contain label sequences
-only — `["B-LOCATION", "I-LOCATION", "O", ...]` — with the sentence text removed, so no part of
-the corpus can be reconstructed from them.
 
 ---
 
