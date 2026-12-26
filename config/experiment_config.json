@@ -1,0 +1,48 @@
+{
+  "encoder": "ai4bharat/IndicBERTv2-MLM-only",
+  "task": "token classification, 21 BIO labels over 10 entity types",
+  "optimizer": {"name": "AdamW", "weight_decay": 0.01, "learning_rate": 2e-5},
+  "effective_batch_size": 32,
+  "label_smoothing": 0.1,
+  "max_sequence_length": 512,
+  "max_epochs": 15,
+  "max_epochs_B1": 25,
+  "early_stopping": {"patience": 3, "metric": "development micro-F1"},
+  "checkpoint_selection": "load_best_model_at_end on development micro-F1",
+  "warmup_ratio": 0.10,
+  "warmup_note": "warm-up is 0.10 of each condition's own scheduled_total_updates, rounded half-to-even; it is not a fixed absolute count",
+  "classifier_dropout": 0.10,
+  "lambda_pseudo": 1.0,
+  "seeds": [13, 21, 42],
+  "partitions": {"train": 5837, "development": 730, "test": 730, "gold_total": 7297},
+  "conditions": {
+    "M0":    {"instances_per_epoch": 5837,  "updates_per_epoch": 183, "pseudo_labeled": 0, "scheduled_total_updates": 2745, "warmup_steps": 274},
+    "M1":    {"instances_per_epoch": 10837, "updates_per_epoch": 339, "pseudo_labeled": 5000, "scheduled_total_updates": 5085, "warmup_steps": 508},
+    "M2":    {"instances_per_epoch": 15837, "updates_per_epoch": 495, "pseudo_labeled": 10000, "scheduled_total_updates": 7425, "warmup_steps": 742},
+    "M3":    {"instances_per_epoch": 20837, "updates_per_epoch": 652, "pseudo_labeled": 15000, "scheduled_total_updates": 9780, "warmup_steps": 978},
+    "B1":    {"instances_per_epoch": 5837,  "updates_per_epoch": 183, "pseudo_labeled": 0,
+              "note": "extended epoch cap of 25", "scheduled_total_updates": 4575, "warmup_steps": 458},
+    "B2":    {"instances_per_epoch": 20837, "updates_per_epoch": 652, "pseudo_labeled": 15000,
+              "note": "single-pass: whole pool labelled by M0", "scheduled_total_updates": 9780, "warmup_steps": 978},
+    "B2t13": {"instances_per_epoch": 20837, "updates_per_epoch": 652, "pseudo_labeled": 15000,
+              "note": "single-pass with the seed-13 teacher", "scheduled_total_updates": 9780, "warmup_steps": 978},
+    "B3":    {"instances_per_epoch": 20837, "updates_per_epoch": 652, "pseudo_labeled": 0,
+              "note": "gold oversampled by repeated sampling to M3's instance count", "scheduled_total_updates": 9780, "warmup_steps": 978}
+  },
+  "evaluation": {"library": "seqeval", "mode": "strict", "scheme": "IOB2"},
+  "statistics": {
+    "paired_bootstrap_resamples": 5000,
+    "bootstrap_seed": 20260911,
+    "unit_of_resampling": "test sentence",
+    "multiplicity_correction": "Holm-Bonferroni over the confirmatory family",
+    "sensitivity": "Benjamini-Hochberg FDR"
+  },
+  "environment": {
+    "gpu": "NVIDIA A100-SXM4-40GB",
+    "transformers": "5.16.1",
+    "torch": "2.11.0+cu128",
+    "datasets": "4.0.0",
+    "precision": "bfloat16",
+    "note": "all 24 runs were trained in this single environment"
+  }
+}
